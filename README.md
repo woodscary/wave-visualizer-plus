@@ -1,4 +1,4 @@
-# Spicetify wave visualizer
+# Spicetify wave visualizer+
 
 A high-performance, ultra-smooth physics-based audio visualizer for Spicetify. Featuring real-time physics customization, dual-color gradients, and a reactive Neon bloom effect.
 
@@ -6,14 +6,14 @@ A high-performance, ultra-smooth physics-based audio visualizer for Spicetify. F
 
 ## Features
 
-* **Spring Physics:** Advanced inertia-based bar movement using Hooke's Law for organic, elastic animations.
-* **Real-time Settings:** Adjust sensitivity, friction, tension, and bar count on the fly via a hidden UI panel.
-* **Dual Color Engine:** Switch between automatic vibrant album-art extraction or custom manual gradients.
-* **Neon Mode:** Toggleable bloom effect that reacts dynamically to audio intensity and volume.
-* **Frame-perfect Sync:** Custom synchronization engine to eliminate stuttering and maintain perfect rhythm with the audio.
-
----
-
+- **Spring Physics:** Inertia-based bar movement with adjustable friction, tension, sensitivity, and bar count (20–150) across four directions (`bottom-top`, `top-bottom`, `left-right`, and `right-left`), plus tip corner rounding and optional bar outlines.
+- **Neon Glow:** Single-pass `Path2D` neon bloom (1–300) that scales with audio volume and derives its glow color from the active palette without per-bar shadow blur lag.
+- **Dynamic & Manual Color Engine:** Extracts dark-to-bright contrasting gradients from album cover art (with color averaging, near-white distance sensitivity, and white-cover threshold tuning), falls back to Spicetify's color extractor or defaults, or lets you pick custom bottom, top, and outline colors manually.
+- **CRT Scanlines:** Toggleable scanline overlay with adjustable scanline scale that reacts subtly to audio volume.
+- **Hover Settings Panel & Persistence:** Hover-revealed settings menu styled with the active top-bar color and saved automatically to `localStorage` (`WaveVisualizerPlus_config`).
+- **Audio Sync & Delay Compensation:** Tracks playback progress with drift smoothing, audio segment/beat interpolation, and a configurable `-300ms` to `+300ms` delay offset.
+- **Background Toggle:** You can have either a transparent or opaque background, with your choice of color.
+  
 ![Preview](preview.png)
 
 ---
@@ -38,31 +38,27 @@ A high-performance, ultra-smooth physics-based audio visualizer for Spicetify. F
 ## Configuration
 
 To access the settings panel:
-1.  Open the **Waves** tab in the Spotify sidebar.
+1.  Open the **Wave+** tab in the Spotify sidebar.
 2.  **Hover your mouse** over the top-right corner of the visualizer area.
-3.  A transparent panel will appear allowing you to tweak:
-    * **Friction & Tension:** Controls how "bouncy" or "heavy" the bars feel.
-    * **Delay:** Micro-adjust audio/visual sync in milliseconds (useful for Bluetooth lag).
-    * **Manual Color:** Enable this to unlock two color pickers for a custom base-to-top gradient.
-    * **Neon Effect:** Toggle the glow/bloom rendering on or off.
+3.  A transparent panel will appear allowing you to tweak many options.
 
 ---
 
 ## Updating
 
 1.  Navigate to your Spicetify config directory: `spicetify config-dir`.
-2.  Go to `CustomApps/wave-visualizer`.
-3.  Download the `.zip` file from the latest release, extract it, and replace the old files in your `wave-visualizer` folder with the new ones.
+2.  Go to `CustomApps/wave-visualizer-plus`.
+3.  Download the `.zip` file from the latest release, extract it, and replace the old files in your `wave-visualizer-plus` folder with the new ones.
 4.  Run `spicetify apply`.
 
 ---
 
 ## Uninstallation
 
-1.  Navigate to `CustomApps` and delete the `wave-visualizer` folder.
+1.  Navigate to `CustomApps` and delete the `wave-visualizer-plus` folder.
 2.  Remove the app from your Spicetify config:
     ```bash
-    spicetify config custom_apps wave-visualizer-
+    spicetify config custom_apps wave-visualizer-plus-
     ```
 3.  Run `spicetify apply`.
 
